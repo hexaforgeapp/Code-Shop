@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODA SHOP</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f5f7;
+    color:#151515;
+}
+
+/* HEADER */
+.header{
+    height:64px;
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 22px;
+    color:white;
+    box-shadow:0 3px 15px rgba(0,0,0,.25);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#e30613;
+}
+
+.menu{
+    font-size:13px;
+    color:#aaa;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#111 0%,#252525 55%,#b00000 100%);
+    color:white;
+    padding:38px 20px 45px;
+    text-align:center;
+}
+
+.hero h1{
+    margin:0;
+    font-size:32px;
+    font-weight:900;
+}
+
+.hero p{
+    margin:10px 0 0;
+    color:#ddd;
+    font-size:14px;
+}
+
+/* MAIN */
+.container{
+    max-width:520px;
+    margin:-22px auto 40px;
+    padding:0 15px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+
+.title{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#777;
+    margin-bottom:20px;
+}
+
+.input{
+    width:100%;
+    height:50px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:0 15px;
+    font-size:15px;
+    outline:none;
+    transition:.2s;
+}
+
+.input:focus{
+    border-color:#111;
+    box-shadow:0 0 0 3px rgba(0,0,0,.06);
+}
+
+.search{
+    width:100%;
+    height:50px;
+    margin-top:12px;
+    border:0;
+    border-radius:10px;
+    background:#111;
+    color:white;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.search:active{
+    transform:scale(.98);
+}
+
+/* RESULT */
+.result{
+    display:none;
+    margin-top:22px;
+}
+
+.account{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px;
+    background:#f6f6f6;
+    border-radius:13px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#111,#555);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:900;
+}
+
+.account-name{
+    font-weight:800;
+    font-size:16px;
+}
+
+.account-status{
+    font-size:12px;
+    color:#777;
+    margin-top:3px;
+}
+
+.balance-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:14px;
+}
+
+.balance{
+    background:#fafafa;
+    border:1px solid #eee;
+    border-radius:13px;
+    padding:16px;
+}
+
+.balance-label{
+    color:#777;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.balance-number{
+    font-size:22px;
+    font-weight:900;
+}
+
+.free{
+    color:#168a45;
+}
+
+.paid{
+    color:#d60000;
+}
+
+/* REFUND */
+.refund-title{
+    margin-top:25px;
+    font-size:17px;
+    font-weight:800;
+}
+
+.purchase{
+    margin-top:12px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    padding:17px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.purchase:hover{
+    border-color:#111;
+}
+
+.purchase-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.purchase-name{
+    font-weight:800;
+}
+
+.coins{
+    font-weight:900;
+    color:#c40000;
+}
+
+.purchase-date{
+    font-size:12px;
+    color:#888;
+    margin-top:7px;
+}
+
+.refund{
+    display:none;
+    margin-top:15px;
+    background:#fff5f5;
+    border:1px solid #ffd4d4;
+    border-radius:13px;
+    padding:16px;
+}
+
+.refund-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    font-size:14px;
+}
+
+.refund-total{
+    border-top:1px solid #ffd4d4;
+    margin-top:6px;
+    padding-top:12px;
+    font-weight:900;
+    color:#c40000;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    color:#999;
+    font-size:11px;
+    margin-top:20px;
+}
+
+/* SECRET BUTTON */
+.secret{
+    position:fixed;
+    right:13px;
+    bottom:13px;
+    width:27px;
+    height:27px;
+    border-radius:7px;
+    background:#222;
+    opacity:.35;
+    cursor:pointer;
+}
+
+/* POPUP */
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:20;
+}
+
+.popup{
+    width:calc(100% - 40px);
+    max-width:360px;
+    background:white;
+    border-radius:20px;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    padding:28px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.popup-icon{
+    width:60px;
+    height:60px;
+    margin:auto;
+    border-radius:50%;
+    background:#111;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+}
+
+.popup h2{
+    margin:17px 0 8px;
+}
+
+.popup p{
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.close{
+    width:100%;
+    height:46px;
+    border:0;
+    border-radius:10px;
+    background:#111;
+    color:white;
+    font-weight:800;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">CODA <span>SHOP</span></div>
+    <div class="menu">ACCOUNT • COINS</div>
+</header>
+
+<section class="hero">
+    <h1>eFootball Account</h1>
+    <p>Hesap bilgilerinizi kontrol edin</p>
+</section>
+
+<main class="container">
+
+<div class="card">
+
+    <div class="title">Hesap Kontrolü</div>
+    <div class="subtitle">
+        Oyuncu hesabınızı kontrol etmek için kullanıcı adınızı girin.
+    </div>
+
+    <input
+        class="input"
+        id="username"
+        type="text"
+        placeholder="Kullanıcı adı"
+    >
+
+    <button class="search" onclick="searchAccount()">
+        HESABI KONTROL ET
+    </button>
+
+    <div class="result" id="result">
+
+        <div class="account">
+
+            <div class="avatar">E</div>
+
+            <div>
+                <div class="account-name">Elmir464</div>
+                <div class="account-status">
+                    Hesap bulundu
+                </div>
+            </div>
+
+        </div>
+
+        <div class="balance-grid">
+
+            <div class="balance">
+                <div class="balance-label">
+                    Ücretsiz Coin
+                </div>
+
+                <div class="balance-number free">
+                    40
+                </div>
+            </div>
+
+            <div class="balance">
+                <div class="balance-label">
+                    Ücretli Coin
+                </div>
+
+                <div class="balance-number paid">
+                    0
+                </div>
+            </div>
+
+        </div>
+
+        <div class="refund-title">
+            Geri iade etmek istediğiniz alımı seçin
+        </div>
+
+        <div class="purchase" onclick="showRefund()">
+
+            <div class="purchase-top">
+
+                <div class="purchase-name">
+                    Son satın alım
+                </div>
+
+                <div class="coins">
+                    840 Coin
+                </div>
+
+            </div>
+
+            <div class="purchase-date">
+                Satın alma işlemi • Bugün
+            </div>
+
+        </div>
+
+        <div class="refund" id="refund">
+
+            <div class="refund-row">
+                <span>Mevcut Ücretli Coin</span>
+                <b>0</b>
+            </div>
+
+            <div class="refund-row">
+                <span>İade edilen Coin</span>
+                <b>-840</b>
+            </div>
+
+            <div class="refund-row refund-total">
+                <span>Ücretli Coin Bakiyesi</span>
+                <span>-800</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        CODA SHOP • Fan-made prank interface
+    </div>
+
+</div>
+
+</main>
+
+<!-- GİZLİ KUTU -->
+<div class="secret" onclick="openPrank()"></div>
+
+<!-- ZARAFAT POPUP -->
+<div class="overlay" id="overlay">
+
+    <div class="popup">
+
+        <div class="popup-icon">
+            ✓
+        </div>
+
+        <h2>Bir dakika 😂</h2>
+
+        <p>
+            Bu bir zarafat idi.
+            Bu səhifə yalnız əyləncə məqsədilə hazırlanmış demo səhifəsidir.
+            Heç bir real hesab və ya alış-veriş məlumatı göstərilmir.
+        </p>
+
+        <button class="close" onclick="closePrank()">
+            TAMAM
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function searchAccount(){
+
+    const input =
+        document.getElementById("username");
+
+    const result =
+        document.getElementById("result");
+
+    if(input.value.trim() === ""){
+        input.focus();
+        return;
+    }
+
+    result.style.display = "block";
+
+    setTimeout(function(){
+
+        result.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    },100);
+
+}
+
+function showRefund(){
+
+    document.getElementById("refund")
+        .style.display = "block";
+
+}
+
+function openPrank(){
+
+    document.getElementById("overlay")
+        .style.display = "block";
+
+}
+
+function closePrank(){
+
+    document.getElementById("overlay")
+        .style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
